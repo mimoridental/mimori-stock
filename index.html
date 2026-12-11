@@ -127,7 +127,7 @@ table.t th{color:var(--muted);font-weight:500}
    ตั้งค่า: ใส่ 2 ค่านี้หลัง deploy (ดู SETUP.md)
    ============================================================ */
 var CONFIG = window.MIMORI_CONFIG || {
-  GAS_URL: 'https://script.google.com/macros/s/AKfycbxqjT7LrlyJayqTvUzAPyy_XyGEyvUEQx1o1mg0EO_NRTn9qEw7PrBjMgZTPpK9YYqh/exec',  
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbxqjT7LrlyJayqTvUzAPyy_XyGEyvUEQx1o1mg0EO_NRTn9qEw7PrBjMgZTPpK9YYqh/exec',   // URL ของ Apps Script web app ที่ลงท้ายด้วย /exec
   LIFF_ID: '2012658646-UddKUQWv'    // LIFF ID จาก LINE Developers เช่น 2001234567-AbCdEfGh
 };
 </script>
@@ -1028,6 +1028,11 @@ function startScreen(me) {
   }
   if (me.status === 'pending') return screen('<div class="title">รอผู้บริหารอนุมัติ</div><div class="muted">ส่งคำขอแล้วในชื่อ ' + esc(me.name) + '<br>เมื่ออนุมัติแล้ว เปิดลิงก์นี้อีกครั้ง หรือกดเมนูพนักงานในแชท LINE</div><button class="btn ghost" onclick="location.reload()">ตรวจสอบอีกครั้ง</button>');
   if (me.status !== 'active') return screen('<div class="title">บัญชีนี้ถูกปิดสิทธิ์</div><div class="muted">ติดต่อผู้บริหารคลินิก</div>');
+  if (me.boot) {
+    Object.assign(S, me.boot); S.loaded = true;
+    S.items.sort(function (a, b) { return a.name.localeCompare(b.name, 'th'); });
+    return render();
+  }
   busy(true);
   load().then(function () { busy(false); render(); }, function (e) { busy(false); screen('<div class="title">โหลดข้อมูลไม่ได้</div><div class="muted">' + esc(e.message) + '</div><button class="btn" onclick="location.reload()">ลองใหม่</button>'); });
 }
